@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEDP M5/M6 Q3 2026 Quarterly Commitments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --tm-blue: #026CDF;
+            --tm-dark-blue: #004C97;
+            --tm-navy: #001E47;
+            --bg-dark: #F7FAFC;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A202C;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            --border-color: #E2E8F0;
+            --success: #38A169;
+            --warning: #DD6B20;
+            --danger: #E53E3E;
+            --info: #3182CE;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--tm-blue), var(--tm-dark-blue));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            color: var(--tm-blue);
+        }
+
+        .nav-tab.active {
+            color: var(--tm-blue);
+            border-bottom-color: var(--tm-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(2, 108, 223, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--tm-blue);
+        }
+
+        .stat-detail {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th {
+            background: var(--bg-dark);
+            padding: 0.75rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+
+        tr:hover {
+            background: var(--bg-dark);
+        }
+
+        .epic-key {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--tm-blue);
+            text-decoration: none;
+        }
+
+        .epic-key:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(56, 161, 105, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(221, 107, 32, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(229, 62, 62, 0.2);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background: rgba(49, 130, 206, 0.2);
+            color: var(--info);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--tm-blue), var(--tm-dark-blue));
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.success {
+            background: linear-gradient(90deg, var(--success), #2F855A);
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, var(--warning), #C05621);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, var(--danger), #C53030);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.875rem;
+        }
+
+        .alert-danger {
+            background: rgba(229, 62, 62, 0.1);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .alert-warning {
+            background: rgba(221, 107, 32, 0.1);
+            border-left: 4px solid var(--warning);
+            color: var(--warning);
+        }
+
+        .alert-info {
+            background: rgba(49, 130, 206, 0.1);
+            border-left: 4px solid var(--info);
+            color: var(--info);
+        }
+
+        .risk-icon {
+            font-size: 1.25rem;
+        }
+
+        .milestone-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .milestone-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--tm-blue);
+        }
+
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendation-list li {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            border-left: 4px solid var(--tm-blue);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-link {
+            color: var(--tm-blue);
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GEDP Q3 2026 Quarterly Commitments</h1>
+            <p class="subtitle">Milestone 5 (LN Tour Onsale) & Milestone 6 (Sports Events)</p>
+            <div class="meta">
+                <div><strong>Period:</strong> June 1 - August 1, 2026</div>
+                <div><strong>Owner:</strong> Kate Kasperski</div>
+                <div><strong>Last Updated:</strong> June 10, 2026</div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📊 Overview</button>
+            <button class="nav-tab" onclick="showTab('m5')">🚀 Milestone 5</button>
+            <button class="nav-tab" onclick="showTab('m6')">🏀 Milestone 6</button>
+            <button class="nav-tab" onclick="showTab('risks')">⚠️ Risks & Dependencies</button>
+            <button class="nav-tab" onclick="showTab('recommendations')">💡 Recommendations</button>
+        </div>
+
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="tab-content active">
+            <!-- Engineering Capacity Cards -->
+            <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                <strong>📊 Engineering Weeks Calculation (M5/M6 PAS/GEDP Only)</strong><br>
+                This analysis includes only M5/M6 (TMG-609/610) PAS and GEDP epics. <strong>Excluded:</strong> external dependencies + Upgrades (GEDP-5306, PAS-1, GEDP-8881).<br>
+                JQL query used: <code>cf[25701] in (TMG-609, TMG-610) AND type = Epic AND cf[49001] is not EMPTY AND project in (PAS, GEDP) AND key NOT IN (GEDP-5306, PAS-1, GEDP-8881)</code><br>
+                <strong>⚡ NEW: Epics ≥80% story completion use remaining weeks (not total weeks)</strong><br>
+                <strong>Work Breakdown:</strong><br>
+                • 7 Done M5/M6 PAS/GEDP epics: 70.13 weeks ✅<br>
+                • 28 Active M5/M6 PAS/GEDP epics (inc. 2 Ticket Perks): <span id="active-weeks-display">364.8</span> weeks 🔨<br>
+                • 3 External dependency epics: 12.0 weeks (TM1UP-3360, GDISCO-4436, CTHOST-6551) 📦<br>
+                • <strong>Ticket Perks (TMG-2895):</strong> 34.0 weeks included above (PAS-7: 22w, GEDP-7536: 12w) 🎫<br>
+                • <strong>3 Upgrades epics (excluded):</strong> ~30.0 weeks (GEDP-5306, PAS-1, GEDP-8881) ⬆️<br>
+                <strong>Total: <span id="total-weeks-display">480.93</span> weeks across all 40 epics with data</strong><br>
+                <strong>🆕 Updates (June 11):</strong> Added 5 missing epics (+44w: GEDP-7881, GEDP-9000, PAS-624, GEDP-7536, PAS-7); Removed GEDP-7021
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 1rem;">
+                <div class="stat-card" style="border-left: 4px solid var(--tm-blue);">
+                    <div class="stat-label">Available Engineering Weeks</div>
+                    <div class="stat-value">210</div>
+                    <div class="stat-detail">Engineering Weeks till 8/1</div>
+                    <div class="stat-detail" style="margin-top: 0.5rem; font-style: italic;">Fixed capacity for the quarter (based on team headcount)</div>
+                </div>
+
+                <div class="stat-card" style="border-left: 4px solid #E87722;">
+                    <div class="stat-label">M5/M6 Remaining Work</div>
+                    <div class="stat-value" style="color: #E87722;"><span id="remaining-work-display">364.8</span></div>
+                    <div class="stat-detail">Weeks for TMG-609/610 PAS/GEDP Work</div>
+                    <div class="stat-detail" style="margin-top: 0.5rem; font-style: italic;">28 non-Done M5/M6 epics (includes 2 Ticket Perks, excludes Upgrades)</div>
+                </div>
+
+                <div class="stat-card" style="border-left: 4px solid var(--danger);">
+                    <div class="stat-label">Capacity Gap</div>
+                    <div class="stat-value" style="color: var(--danger);"><span id="capacity-gap-display">-154.8</span></div>
+                    <div class="stat-detail">M5/M6 Work − Available = <span id="capacity-status">OVERCOMMITTED</span></div>
+                    <div class="stat-detail" style="margin-top: 0.5rem; font-style: italic;"><strong><span id="capacity-percent">74</span>% <span id="capacity-direction">over</span> capacity</strong> — <span id="capacity-severity">significant</span> descoping needed</div>
+                </div>
+
+                <div class="stat-card" style="border-left: 4px solid var(--text-secondary);">
+                    <div class="stat-label">Other Work (Excluded)</div>
+                    <div class="stat-value" style="color: var(--text-secondary);">42.0</div>
+                    <div class="stat-detail">External Deps + Upgrades</div>
+                    <div class="stat-detail" style="margin-top: 0.5rem; font-style: italic;">3 external deps (12w) + 3 Upgrades (30w)</div>
+                </div>
+            </div>
+
+            <!-- Epic and Story Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Epics</div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-detail">29 from M5, 13 from M6 (excludes 3 Upgrades epics)</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Stories</div>
+                    <div class="stat-value">449</div>
+                    <div class="stat-detail">All from M5; M6 stories not yet defined</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Stories Complete</div>
+                    <div class="stat-value">305</div>
+                    <div class="stat-detail">68% of M5 stories</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill success" style="width: 68%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Epics Complete</div>
+                    <div class="stat-value">7</div>
+                    <div class="stat-detail">6 from M5, 1 from M6 | 16% overall</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill warning" style="width: 16%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Milestone Summary</h2>
+
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div>
+                            <div class="milestone-title">TMG-609: Milestone 5 - LN Tour Onsale</div>
+                            <div class="stat-detail">Due: July 31, 2026</div>
+                        </div>
+                        <span class="badge badge-info">68% Complete</span>
+                    </div>
+                    <p><strong>Focus:</strong> Global Unlock Experience for Live Nation Tours with Password Offers, Smart Queue & Sponsorship Integration</p>
+                    <div class="stats-grid" style="margin-top: 1rem;">
+                        <div>
+                            <div class="stat-label">Epics</div>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--tm-blue);">29</div>
+                            <div class="stat-detail">6 done, 21 in dev, 2 ready</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">Stories</div>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--tm-blue);">449</div>
+                            <div class="stat-detail">305 complete (68%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="milestone-card">
+                    <div class="milestone-header">
+                        <div>
+                            <div class="milestone-title">TMG-610: Milestone 6 - Sports Events</div>
+                            <div class="stat-detail">Target: April 13 - August 1, 2026</div>
+                        </div>
+                        <span class="badge badge-warning">8% Complete</span>
+                    </div>
+                    <p><strong>Focus:</strong> Enable LNOO sports events on Global EDP with full TM1 field support, GA inventory handling, packages, bundles, and deep linking. <em>Excludes Upgrades work (GEDP-5306, PAS-1, GEDP-8881)</em></p>
+                    <div class="stats-grid" style="margin-top: 1rem;">
+                        <div>
+                            <div class="stat-label">Epics</div>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--tm-blue);">13</div>
+                            <div class="stat-detail">1 done, 4 in dev, 1 signoff, 5 refinement, 2 backlog</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">Stories</div>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--warning);">0</div>
+                            <div class="stat-detail">Not yet defined</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">⚠️ Risk Areas Requiring Attention</h2>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ M5 Sponsorship Features at Risk</strong><br>
+                    Multiple sponsorship epics at 0-21% completion with July 31 deadline: GEDP-8217 (0%), GEDP-8370 (21%), GEDP-6779 (0%)<br>
+                    <strong>Mitigation:</strong> Consider descoping these (~15 weeks) if they're not contractually required.
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ M6 Story Definition Gap</strong><br>
+                    0 stories defined across all 13 M6 epics (excludes Upgrades work). Grooming needed to support August 1 delivery.<br>
+                    <strong>Mitigation:</strong> Prioritize grooming for top 5 M6 epics by June 15.
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>ℹ️ Work Tracked Separately</strong><br>
+                    <strong>External dependencies (12 weeks, excluded from M5/M6 capacity):</strong> TM1UP-3360 (33% done), GDISCO-4436 (In Progress), CTHOST-6551 (In Progress).<br>
+                    <strong>Ticket Perks (34 weeks, included in M5/M6 capacity):</strong> GEDP-7536, PAS-7 under TMG-2895 milestone.<br>
+                    <strong>Upgrades work (~30 weeks, excluded from M5/M6 capacity):</strong> GEDP-5306, PAS-1, GEDP-8881 - not part of quarterly commitments.<br>
+                    <strong>Action:</strong> Weekly sync with external teams to track progress.
+                </div>
+            </div>
+        </div>
+
+        <!-- MILESTONE 5 TAB -->
+        <div id="m5" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">🚀 Milestone 5: LN Tour Onsale</h2>
+
+                <h3 class="section-subtitle">✅ Done (4 Epics)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Stories</th>
+                            <th>Completion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6914" target="_blank" class="epic-key">GEDP-6914</a></td>
+                            <td>Modernize Filtering Experience</td>
+                            <td>15/15</td>
+                            <td><span class="badge badge-success">100%</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6731" target="_blank" class="epic-key">GEDP-6731</a></td>
+                            <td>Listings for HD Onsale (not HD/BA mode)</td>
+                            <td>5/5</td>
+                            <td><span class="badge badge-success">100%</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6136" target="_blank" class="epic-key">GEDP-6136</a></td>
+                            <td>Auto Routing Events and Scaling All Markets (Phase 1)</td>
+                            <td>11/11</td>
+                            <td><span class="badge badge-success">100%</span></td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5252" target="_blank" class="epic-key">GEDP-5252</a></td>
+                            <td>List View - Featured Primary</td>
+                            <td>11/11</td>
+                            <td><span class="badge badge-success">100%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🏁 Ready for Dev (2 Epics)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Stories</th>
+                            <th>Completion</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5276" target="_blank" class="epic-key">GEDP-5276</a></td>
+                            <td>Password Protected Offers - Unique Password</td>
+                            <td>3/12</td>
+                            <td><span class="badge badge-warning">25%</span></td>
+                            <td>Critical path for password unlock</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8217" target="_blank" class="epic-key">GEDP-8217</a></td>
+                            <td>Sponsorship M5 Protected Offer Features</td>
+                            <td>0/18</td>
+                            <td><span class="badge badge-danger">0%</span></td>
+                            <td>🚨 Sponsorship integration dependency</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🔨 In Dev - High Completion (≥70%)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Stories</th>
+                            <th>Completion</th>
+                            <th>Project</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-4957" target="_blank" class="epic-key">GEDP-4957</a></td>
+                            <td>Global Stage Site MVP</td>
+                            <td>8/9</td>
+                            <td><span class="badge badge-success">89%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-32" target="_blank" class="epic-key">PAS-32</a></td>
+                            <td>RAS: Abuse Prevention</td>
+                            <td>8/9</td>
+                            <td><span class="badge badge-success">89%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-34" target="_blank" class="epic-key">PAS-34</a></td>
+                            <td>Landing State Solution/Feature Flag</td>
+                            <td>14/16</td>
+                            <td><span class="badge badge-success">88%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8738" target="_blank" class="epic-key">GEDP-8738</a></td>
+                            <td>Password Protected Offers - Implement Shared Password - HOST/TMC</td>
+                            <td>23/27</td>
+                            <td><span class="badge badge-success">85%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7833" target="_blank" class="epic-key">GEDP-7833</a></td>
+                            <td>Milestone 5 Event Launch</td>
+                            <td>53/69</td>
+                            <td><span class="badge badge-success">77%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-25" target="_blank" class="epic-key">PAS-25</a></td>
+                            <td>Auto Routing Events and Scaling All Markets (Phase 2)</td>
+                            <td>18/24</td>
+                            <td><span class="badge badge-success">75%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6583" target="_blank" class="epic-key">GEDP-6583</a></td>
+                            <td>Presale/Onsale Details on EDP Onsale Page</td>
+                            <td>7/10</td>
+                            <td><span class="badge badge-success">70%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🔨 In Dev - Medium Completion (40-69%)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Stories</th>
+                            <th>Completion</th>
+                            <th>Project</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-4" target="_blank" class="epic-key">PAS-4</a></td>
+                            <td>Milestone 5 Backend Support</td>
+                            <td>18/26</td>
+                            <td><span class="badge badge-info">69%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/TMSPON-28429" target="_blank" class="epic-key">TMSPON-28429</a></td>
+                            <td>[GEDP M5] Platforms integration and Authoring</td>
+                            <td>8/12</td>
+                            <td><span class="badge badge-info">67%</span></td>
+                            <td>TMSPON</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5297" target="_blank" class="epic-key">GEDP-5297</a></td>
+                            <td>Support Legacy Platinum Inventory</td>
+                            <td>2/4</td>
+                            <td><span class="badge badge-info">50%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5278" target="_blank" class="epic-key">GEDP-5278</a></td>
+                            <td>Password Protected Offers - Rolled Up Offer Mask 2</td>
+                            <td>1/2</td>
+                            <td><span class="badge badge-info">50%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7541" target="_blank" class="epic-key">GEDP-7541</a></td>
+                            <td>Implement Map/List Interaction on Mobile Web</td>
+                            <td>6/13</td>
+                            <td><span class="badge badge-info">46%</span></td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-37" target="_blank" class="epic-key">PAS-37</a></td>
+                            <td>Auto Routing Events - New Page Mode Service with Page Variants</td>
+                            <td>14/31</td>
+                            <td><span class="badge badge-info">45%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-29" target="_blank" class="epic-key">PAS-29</a></td>
+                            <td>RAS: Platform Resiliency</td>
+                            <td>7/16</td>
+                            <td><span class="badge badge-info">44%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-24" target="_blank" class="epic-key">PAS-24</a></td>
+                            <td>RAS: Integrate Codeless Unlockable Offers into RAS</td>
+                            <td>9/22</td>
+                            <td><span class="badge badge-info">41%</span></td>
+                            <td>PAS</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🔨 In Dev - Low Completion (<40%)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Stories</th>
+                            <th>Completion</th>
+                            <th>Project</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5003" target="_blank" class="epic-key">GEDP-5003</a></td>
+                            <td>DID Support MVP</td>
+                            <td>2/6</td>
+                            <td><span class="badge badge-warning">33%</span></td>
+                            <td>GEDP</td>
+                            <td>⚠️</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/TM1UP-3360" target="_blank" class="epic-key">TM1UP-3360</a></td>
+                            <td>Ticket offer unlock configuration</td>
+                            <td>3/9</td>
+                            <td><span class="badge badge-warning">33%</span></td>
+                            <td>TM1UP</td>
+                            <td>⚠️</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7922" target="_blank" class="epic-key">GEDP-7922</a></td>
+                            <td>Limited Inventory Panel</td>
+                            <td>5/16</td>
+                            <td><span class="badge badge-warning">31%</span></td>
+                            <td>GEDP</td>
+                            <td>⚠️</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8370" target="_blank" class="epic-key">GEDP-8370</a></td>
+                            <td>Sponsorship M5 Misc. Features</td>
+                            <td>3/14</td>
+                            <td><span class="badge badge-danger">21%</span></td>
+                            <td>GEDP</td>
+                            <td>🚨</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5288" target="_blank" class="epic-key">GEDP-5288</a></td>
+                            <td>Integration - Smart Queue</td>
+                            <td>10/12</td>
+                            <td><span class="badge badge-success">83%</span></td>
+                            <td>GEDP</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6779" target="_blank" class="epic-key">GEDP-6779</a></td>
+                            <td>Codeless Unlock for Live Nation All Access (Account Linking)</td>
+                            <td>0/10</td>
+                            <td><span class="badge badge-danger">0%</span></td>
+                            <td>GEDP</td>
+                            <td>🚨</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GCO-5716" target="_blank" class="epic-key">GCO-5716</a></td>
+                            <td>Account Linking</td>
+                            <td>0/5</td>
+                            <td><span class="badge badge-danger">0%</span></td>
+                            <td>GCO</td>
+                            <td>🚨</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/CTHOST-6551" target="_blank" class="epic-key">CTHOST-6551</a></td>
+                            <td>Add Unlock Offers Support to Offers-stream</td>
+                            <td>0/5</td>
+                            <td><span class="badge badge-danger">0%</span></td>
+                            <td>CTHOST</td>
+                            <td>🚨</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MILESTONE 6 TAB -->
+        <div id="m6" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">🏀 Milestone 6: Sports Events Live on GEDP</h2>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Story Definition Required</strong><br>
+                    0 stories defined across all 13 M6 epics (excludes Upgrades work: GEDP-5306, PAS-1, GEDP-8881). Grooming sessions urgently needed for August 1 delivery. <strong>Note:</strong> Ticket Perks (GEDP-7536, PAS-7) remain in scope under TMG-2895.
+                </div>
+
+                <h3 class="section-subtitle">✅ Done (1 Epic)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5295" target="_blank" class="epic-key">GEDP-5295</a></td>
+                            <td>Global EDP: Resale Edge Cases - Include Original Primary Offer Info & Handle Accessible Resale Tickets</td>
+                            <td><span class="badge badge-success">Done</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🎯 Ready for Signoff (1 Epic)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Assignee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5282" target="_blank" class="epic-key">GEDP-5282</a></td>
+                            <td>Global EDP: Client Co-Branding Using Co-Branding Tool</td>
+                            <td>Kate Kasperski</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">🔨 In Dev (4 Epics)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Assignee</th>
+                            <th>Project</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8156" target="_blank" class="epic-key">GEDP-8156</a></td>
+                            <td>Global EDP: League Branding</td>
+                            <td><span class="badge badge-info">In Dev</span></td>
+                            <td>Sofia Pohjalainen</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-7" target="_blank" class="epic-key">PAS-7</a></td>
+                            <td>Backend Ticket Perks - Milestone Beta</td>
+                            <td><span class="badge badge-info">In Dev</span></td>
+                            <td>Mo Shareef</td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GDISCO-4436" target="_blank" class="epic-key">GDISCO-4436</a></td>
+                            <td>Co-Branding Tool Updates</td>
+                            <td><span class="badge badge-info">In Progress</span></td>
+                            <td>Sofia Pohjalainen</td>
+                            <td>GDISCO</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5290" target="_blank" class="epic-key">GEDP-5290</a></td>
+                            <td>Global EDP: Front End Abuse Messaging</td>
+                            <td><span class="badge badge-info">In Dev</span></td>
+                            <td>—</td>
+                            <td>GEDP</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">📋 To Do / Grooming (8 Epics)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic Key</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Assignee</th>
+                            <th>Project</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-18" target="_blank" class="epic-key">PAS-18</a></td>
+                            <td>Global EDP: Milestone 6 Backend Support</td>
+                            <td><span class="badge badge-warning">Ready for Refinement</span></td>
+                            <td>—</td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8183" target="_blank" class="epic-key">GEDP-8183</a></td>
+                            <td>Global EDP: Milestone 6 Event Launch</td>
+                            <td><span class="badge badge-warning">Ready for Refinement</span></td>
+                            <td>—</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7881" target="_blank" class="epic-key">GEDP-7881</a></td>
+                            <td>Global EDP: Ticket Packages Phase 2 - ADA, Forced Packages, Password</td>
+                            <td><span class="badge badge-warning">Ready for Refinement</span></td>
+                            <td>Hans Chen</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-9000" target="_blank" class="epic-key">GEDP-9000</a></td>
+                            <td>Global EDP: Deep Linking to Account-Linked Offers</td>
+                            <td><span class="badge badge-warning">Ready for Refinement</span></td>
+                            <td>—</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8155" target="_blank" class="epic-key">GEDP-8155</a></td>
+                            <td>Global EDP: Sports Calendar</td>
+                            <td><span class="badge badge-warning">Ready for Dev</span></td>
+                            <td>Ashley Trone</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5305" target="_blank" class="epic-key">GEDP-5305</a></td>
+                            <td>Global EDP: Club Site</td>
+                            <td><span class="badge badge-warning">In Refinement</span></td>
+                            <td>Messay Gebretsadik</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7536" target="_blank" class="epic-key">GEDP-7536</a></td>
+                            <td>Ticket Perks - Milestone Beta</td>
+                            <td><span class="badge badge-warning">Ready for Grooming</span></td>
+                            <td>Ashley Trone</td>
+                            <td>GEDP</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-556" target="_blank" class="epic-key">PAS-556</a></td>
+                            <td>Horizon - TM Unlock and Presales Program - Backend</td>
+                            <td><span class="badge badge-warning">Backlog</span></td>
+                            <td>—</td>
+                            <td>PAS</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-624" target="_blank" class="epic-key">PAS-624</a></td>
+                            <td>RAS: Platform Resiliency Phase 2</td>
+                            <td><span class="badge badge-warning">Backlog</span></td>
+                            <td>—</td>
+                            <td>PAS</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RISKS & DEPENDENCIES TAB -->
+        <div id="risks" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">⚠️ Risk Areas</h2>
+
+                <h3 class="section-subtitle">🚨 M5 Critical Risks</h3>
+                <div class="alert alert-danger">
+                    <strong>Sponsorship Features</strong><br>
+                    Multiple epics at 0-21% completion (GEDP-8217, GEDP-8370, GEDP-6779) with July 31 deadline
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>Account Linking</strong><br>
+                    Two epics at 0% completion, cross-team dependency (GEDP-6779, GCO-5716)
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>Backend Dependencies</strong><br>
+                    CTHOST-6551 at 0% completion blocks unlock offers
+                </div>
+
+                <h3 class="section-subtitle">⚠️ M5 Medium Risks</h3>
+                <ul class="recommendation-list">
+                    <li><strong>DID Support:</strong> 33% complete with 4 stories remaining</li>
+                    <li><strong>Limited Inventory Panel:</strong> 31% complete with 11 stories remaining</li>
+                    <li><strong>TM1UP Configuration:</strong> Cross-team dependency at 33%</li>
+                </ul>
+
+                <h3 class="section-subtitle">🚨 M6 Critical Risks</h3>
+                <div class="alert alert-danger">
+                    <strong>Story Definition Gap</strong><br>
+                    0 stories defined across all 17 epics - grooming urgently needed
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>Dependency on M5</strong><br>
+                    Several M6 features depend on M5 backend work completion
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>Backend Capacity</strong><br>
+                    PAS team supporting both M5 and M6 simultaneously
+                </div>
+
+                <h3 class="section-subtitle">⚠️ Capacity & Delivery Analysis (8/1 Deadline)</h3>
+                <div class="alert alert-danger">
+                    <strong>Engineering Weeks Analysis (M5/M6 PAS/GEDP Only) - UPDATED JUNE 11</strong><br>
+                    <strong>Available Capacity: 210 engineering weeks</strong> in Q3 2026 (June 11 - August 1).<br>
+                    <strong>Work Completed: 70.13 engineering weeks</strong> across 7 Done PAS/GEDP epics (PAS-25, GEDP-8738, GEDP-6914, GEDP-6731, GEDP-6136, GEDP-5252, GEDP-5295).<br>
+                    <strong>Excluded - External Dependencies: 12.0 weeks</strong> (TM1UP-3360, GDISCO-4436, CTHOST-6551).<br>
+                    <strong>Excluded - Upgrades: ~30.0 weeks</strong> (GEDP-5306, PAS-1, GEDP-8881).<br>
+                    <strong>Included - Ticket Perks: 34.0 weeks</strong> (PAS-7, GEDP-7536 under TMG-2895) - part of M5/M6 capacity.<br>
+                    <strong>M5/M6 Remaining Work: 364.8 engineering weeks</strong> across 28 non-Done M5/M6 PAS/GEDP epics including 2 Ticket Perks epics (uses remaining weeks for epics ≥80% complete).<br>
+                    <strong>🆕 Updates (June 11):</strong> Added 5 missing epics (+44w: GEDP-7881, GEDP-9000, PAS-624, GEDP-7536, PAS-7); Removed GEDP-7021<br>
+                    <strong>Capacity Gap: -154.8 weeks (74% overcommitted)</strong><br>
+                    <strong>Time Available: ~7 weeks</strong> from June 11 to August 1, 2026.<br>
+                    <strong>Available Team: ~26 engineers</strong> (210 weeks ÷ ~8 weeks)<br>
+                    <strong>Required Team Size: ~46 engineers</strong> working full-time to complete M5/M6 work by 8/1 (364.8 ÷ 8 weeks).<br>
+                    <strong>Verdict: 🚨 74% over capacity. Must descope ~155 weeks (42% of M5/M6 work) OR add 20 engineers OR extend timeline significantly.</strong>
+                </div>
+
+                <div class="alert alert-danger">
+                    <strong>Missing Engineering Weeks Data (4 Epics) - UPDATED JUNE 9</strong><br>
+                    Critical epics lack Engineering Weeks estimates, making true capacity needs unknown:<br>
+                    • <a href="https://jira.livenation.com/browse/PAS-18" target="_blank">PAS-18</a> M6 Backend Support<br>
+                    • <a href="https://jira.livenation.com/browse/GCO-5716" target="_blank">GCO-5716</a> Account Linking (GCO)<br>
+                    • <a href="https://jira.livenation.com/browse/PAS-556" target="_blank">PAS-556</a> Horizon Backend<br>
+                    • <a href="https://jira.livenation.com/browse/TMSPON-28429" target="_blank">TMSPON-28429</a> Platforms Integration<br>
+                    <strong>✅ ADDED (June 5):</strong> <a href="https://jira.livenation.com/browse/GEDP-8155" target="_blank">GEDP-8155</a> Sports Calendar (6.0w), <a href="https://jira.livenation.com/browse/GEDP-7021" target="_blank">GEDP-7021</a> Direct Link Pre-selection (20.0w)<br>
+                    <strong>✅ ADDED (June 9):</strong> <a href="https://jira.livenation.com/browse/GEDP-5305" target="_blank">GEDP-5305</a> Club Site (10.0w), <a href="https://jira.livenation.com/browse/GEDP-8183" target="_blank">GEDP-8183</a> M6 Event Launch (6.0w), <a href="https://jira.livenation.com/browse/GEDP-8370" target="_blank">GEDP-8370</a> Sponsorship M5 Misc (8.0w), <a href="https://jira.livenation.com/browse/GEDP-5297" target="_blank">GEDP-5297</a> Legacy Platinum (6.0w)
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>High-Effort Epics Consuming Majority of Capacity</strong><br>
+                    Top 5 epics = 104.93 weeks (28% of total):<br>
+                    • PAS-24 (Codeless Unlockable Offers): 22.0 weeks<br>
+                    • PAS-7 (Ticket Perks Backend): 22.0 weeks<br>
+                    • PAS-1 (Upgrades Backend): 18.0 weeks<br>
+                    • PAS-37 (Auto Routing Phase 3): 13.0 weeks<br>
+                    • GEDP-7541 (Map/List Mobile): 12.0 weeks<br>
+                    <strong>Risk:</strong> Any delays in these epics cascade across the entire delivery timeline.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🔗 Cross-Milestone Dependencies</h2>
+
+                <h3 class="section-subtitle">M5 → M6 Dependencies</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>M5 Epic</th>
+                            <th>M6 Dependent Epic</th>
+                            <th>Dependency Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-4" target="_blank" class="epic-key">PAS-4</a> M5 Backend Support</td>
+                            <td><a href="https://jira.livenation.com/browse/PAS-18" target="_blank" class="epic-key">PAS-18</a> M6 Backend Support</td>
+                            <td>Technical foundation</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-7833" target="_blank" class="epic-key">GEDP-7833</a> M5 Event Launch</td>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8183" target="_blank" class="epic-key">GEDP-8183</a> M6 Event Launch</td>
+                            <td>Launch process & patterns</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/PAS-24" target="_blank" class="epic-key">PAS-24</a> Codeless Unlockable Offers</td>
+                            <td><a href="https://jira.livenation.com/browse/PAS-7" target="_blank" class="epic-key">PAS-7</a> Ticket Perks Backend</td>
+                            <td>Unlock mechanism</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-5288" target="_blank" class="epic-key">GEDP-5288</a> Smart Queue Integration</td>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-8881" target="_blank" class="epic-key">GEDP-8881</a> Upgrades Phase 1</td>
+                            <td>Queue infrastructure</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle">External Dependencies</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Epic</th>
+                            <th>External Dependency</th>
+                            <th>Status</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/GEDP-6779" target="_blank" class="epic-key">GEDP-6779</a></td>
+                            <td>GCO-5716 (Account Linking)</td>
+                            <td><span class="badge badge-danger">0% complete</span></td>
+                            <td>GCO team</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/TMSPON-28429" target="_blank" class="epic-key">TMSPON-28429</a></td>
+                            <td>Sponsorship platform readiness</td>
+                            <td><span class="badge badge-info">In progress</span></td>
+                            <td>TMSPON team</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/TM1UP-3360" target="_blank" class="epic-key">TM1UP-3360</a></td>
+                            <td>TM1 unlock configuration</td>
+                            <td><span class="badge badge-warning">33% complete</span></td>
+                            <td>TM1UP team</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://jira.livenation.com/browse/CTHOST-6551" target="_blank" class="epic-key">CTHOST-6551</a></td>
+                            <td>Offers-stream model updates</td>
+                            <td><span class="badge badge-danger">0% complete</span></td>
+                            <td>CTHOST team</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RECOMMENDATIONS TAB -->
+        <div id="recommendations" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">🚨 Capacity Analysis - SIGNIFICANT Descoping Required (UPDATED JUNE 5)</h2>
+
+                <div class="alert alert-danger" style="margin-bottom: 1rem; background: rgba(229, 62, 62, 0.15);">
+                    <strong>📊 Final Capacity Analysis (M5/M6 PAS/GEDP Only, Excluding Done & External/Upgrades Work)</strong><br>
+                    <strong>Total Original Estimate:</strong> 480.93 engineering weeks (40 epics with data)<br>
+                    <strong>Work Completed:</strong> 70.13 weeks across 7 Done PAS/GEDP epics<br>
+                    <strong>Excluded - External Dependencies:</strong> 12.0 weeks (TM1UP-3360, GDISCO-4436, CTHOST-6551)<br>
+                    <strong>Excluded - Upgrades:</strong> ~30.0 weeks (GEDP-5306, PAS-1, GEDP-8881)<br>
+                    <strong>Included - Ticket Perks (TMG-2895):</strong> 34.0 weeks (PAS-7: 22w, GEDP-7536: 12w) - part of M5/M6 scope<br>
+                    <strong>M5/M6 Remaining Work:</strong> 364.8 weeks across 28 active M5/M6 PAS/GEDP epics (includes 2 Ticket Perks)<br>
+                    <strong>🆕 Updates (June 11):</strong> Added 5 missing epics (+44w: GEDP-7881, GEDP-9000, PAS-624, GEDP-7536, PAS-7); Removed GEDP-7021<br>
+                    <strong>Available Capacity:</strong> 210 weeks in Q3 2026<br>
+                    <strong>Result:</strong> <span style="color: var(--danger); font-weight: 600;">154.8 weeks over capacity (74% overcommitted)</span>
+                </div>
+
+                <div class="alert alert-danger" style="margin-bottom: 1.5rem;">
+                    <strong>🚨 CRITICAL DESCOPING REQUIRED</strong><br>
+                    <strong>Available:</strong> 210 engineering weeks | <strong>M5/M6 Remaining:</strong> 364.8 weeks | <strong>Gap:</strong> -154.8 weeks (74% overcommitted)<br>
+                    Time to 8/1 = 8 weeks. Available team = ~26 engineers. Required for M5/M6 work = ~46 engineers.<br>
+                    <strong>Note:</strong> This analysis excludes Upgrades work (GEDP-5306, PAS-1, GEDP-8881) but includes Ticket Perks (GEDP-7536: 12w, PAS-7: 22w).<br>
+                    <strong>NEED TO DESCOPE ~155 WEEKS (42% of M5/M6 scope) OR ADD 20 ENGINEERS.</strong>
+                </div>
+
+                <ul class="recommendation-list">
+                    <li>
+                        <strong>🚨 PRIORITY 1: CRITICAL Scope Adjustment Required (By June 13)</strong><br>
+                        <strong>Action:</strong> Identify ~155 weeks of work to descope, defer, or absorb with 20 additional engineers.<br>
+                        <strong>Context:</strong> 74% overcommitted (210 weeks available vs 364.8 weeks M5/M6 work remaining).<br>
+                        <strong>🆕 Change from June 11:</strong> Added 5 missing epics (+44w: GEDP-7881, GEDP-9000, PAS-624, GEDP-7536, PAS-7); gap increased to -154.8w (74%).<br>
+                        <strong>Recommendation:</strong> Critical descoping + resource adjustment required.<br>
+                        • <strong>Option A:</strong> Defer all M6 work to Q4 (~100+ weeks) + descope 4-5 at-risk M5 epics (~40-50 weeks)<br>
+                        • <strong>Option B:</strong> Descope at-risk M5 epics + defer majority of M6 epics (~155 weeks total)<br>
+                        • <strong>Option C:</strong> Add 20 engineers to the team (if budget allows) - very expensive option<br>
+                        • <strong>Option D:</strong> Extend M6 deadline by 15+ weeks (push M6 to November, keep M5 at July 31)<br>
+                        • <strong>Option E:</strong> Hybrid: Add 10 engineers + descope 77 weeks of low-priority work<br>
+                        <strong>DRI:</strong> Kate Kasperski + Sean Vergara + Charles Demetriades
+                    </li>
+                    <li>
+                        <strong>✅ PRIORITY 2: Engineering Weeks Data Collection - COMPLETE FOR M6</strong><br>
+                        <strong>Progress:</strong> All M6 epics now have engineering weeks estimates<br>
+                        <strong>Completed (June 5):</strong> GEDP-8155 (6w)<br>
+                        <strong>Completed (June 9):</strong> GEDP-5305 (10w), GEDP-8183 (6w), GEDP-5297 (6w)<br>
+                        <strong>Completed (June 11):</strong> GEDP-7881 (4w), GEDP-9000 (2w), PAS-624 (4w)<br>
+                        <strong>Remaining epics still need estimates (non-M6 work):</strong><br>
+                        • PAS-18 (M6 Backend Support) - Ready for Refinement<br>
+                        • PAS-556 (Horizon Backend) - Backlog<br>
+                        • TMSPON-28429 (Platforms Integration) - In Progress<br>
+                        • GCO-5716 (Account Linking) - M5 dependency<br>
+                        <strong>Action:</strong> Tech leads should provide estimates for remaining epics by EOD June 13.<br>
+                        <strong>DRI:</strong> Mo Shareef (PAS), Keith McNeil (TMSPON), Divya Lalwani (GCO)
+                    </li>
+                    <li>
+                        <strong>🚨 PRIORITY 3: Freeze New Epic Additions (Effective Immediately)</strong><br>
+                        <strong>Action:</strong> No new epics added to M5/M6 without removing equal or greater effort from scope.<br>
+                        <strong>Rationale:</strong> Already 4x over capacity - adding more work guarantees failure.<br>
+                        <strong>DRI:</strong> Kate Kasperski (gatekeeper)
+                    </li>
+                    <li>
+                        <strong>🚨 PRIORITY 4: Identify Descope Candidates (By June 13) - UPDATED JUNE 11</strong><br>
+                        <strong>Criteria for descoping:</strong><br>
+                        • Not contractually required by 8/1<br>
+                        • Low completion % (0-30%) with high effort remaining<br>
+                        • Can be deferred to Q4 without customer impact<br>
+                        <strong>Top Descope Candidates (Total: ~155 weeks):</strong><br>
+                        • PAS-7 (Backend Ticket Perks - In Dev, 22w) → defer to Q4 - **HIGHEST VALUE DESCOPE**<br>
+                        • PAS-24 (Codeless Unlockable Offers - 41% done, 22w) → defer non-critical features to Q4, keep MVP<br>
+                        • PAS-37 (Auto Routing Phase 3 - 45% done, 13w) → defer to Q4 if Phase 1/2 sufficient for M5<br>
+                        • GEDP-7536 (Ticket Perks Frontend - Ready for Grooming, 12w) → defer to Q4 with backend<br>
+                        • GEDP-7541 (Map/List Mobile - 46% done, 12w) → defer to Q4 if desktop sufficient for M5<br>
+                        • GEDP-5305 (Club Site - In Refinement, 10w) → defer to Q4 unless contractually required<br>
+                        • GEDP-6779 (Codeless Unlock - 0% done, 9w) → defer to Q4<br>
+                        • GEDP-8370 (Sponsorship Misc - 21% done, 8w) → descope non-critical features<br>
+                        • GEDP-7922 (Limited Inventory Panel - 31% done, 8w) → defer to Q4<br>
+                        • GEDP-8155 (Sports Calendar - Ready for Dev, 6w) → defer to Q4 if not critical for M6<br>
+                        • GEDP-8183 (M6 Event Launch - Ready for Refinement, 6w) → defer to Q4 if M6 deferred<br>
+                        • GEDP-7881 (Ticket Packages Phase 2 - Ready for Refinement, 4w) → defer to Q4<br>
+                        • PAS-624 (RAS Resiliency Phase 2 - Backlog, 4w) → defer to Q4<br>
+                        • GEDP-9000 (Deep Linking Account-Linked Offers - Ready for Refinement, 2w) → defer to Q4<br>
+                        • PAS-556 (Horizon - Backlog, no estimate) → defer to 2027<br>
+                        <strong>DRI:</strong> Product team (Ashley Trone, Sean Vergara, Messay Gebretsadik)
+                    </li>
+                    <li>
+                        <strong>⚠️ Cross-Team Dependency Review</strong><br>
+                        <strong>External Dependencies (12.0 weeks, excluded from PAS/GEDP capacity):</strong><br>
+                        • <strong>TM1UP-3360</strong> (Ticket offer unlock configuration) - 4.0 weeks, 33% complete, TM1 Upsells team<br>
+                        • <strong>GDISCO-4436</strong> (Co-Branding Tool Updates) - 4.0 weeks, In Progress, Discovery team<br>
+                        • <strong>CTHOST-6551</strong> (Add Unlock Offers to Offers-stream) - 4.0 weeks, In Progress, Host team<br>
+                        <strong>Upgrades Work (~30.0 weeks, excluded from M5/M6 quarterly commitments):</strong><br>
+                        • <strong>GEDP-5306</strong> (Upgrades Phase 2 - Flat Fee UX)<br>
+                        • <strong>PAS-1</strong> (Upgrades Backend Work including Flat Fee)<br>
+                        • <strong>GEDP-8881</strong> (Upgrades Phase 1 - Bring Upgrades to Global EDP)<br>
+                        <strong>Action:</strong> Schedule sync with TM1UP, GDISCO, CTHOST teams. Clarify delivery timelines. Escalate blockers to leadership if needed.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💡 Alternative Strategies</h2>
+
+                <ul class="recommendation-list">
+                    <li>
+                        <strong>Strategy A: M5-Only Delivery (Defer All M6 to Q4)</strong><br>
+                        Focus exclusively on completing M5 by July 31, defer all M6 work to Q4:<br>
+                        <strong>M5 High-Priority Epics (~180-200 weeks):</strong><br>
+                        • GEDP-4957 (Stage Site MVP) - 89% done<br>
+                        • PAS-32 (Abuse Prevention) - 89% done<br>
+                        • PAS-34 (Landing State) - 88% done<br>
+                        • GEDP-8738 (Password Shared) - 85% done<br>
+                        • GEDP-7833 (M5 Launch) - 77% done<br>
+                        • GEDP-6583 (Presale/Onsale Details) - 70% done<br>
+                        • PAS-4 (M5 Backend) - 69% done<br>
+                        • GEDP-5288 (Smart Queue) - Ready for Signoff<br>
+                        • GEDP-5276 (Password Unique) - Ready for Dev<br>
+                        • Plus: PAS-37, PAS-29, PAS-24, GEDP-7541, GEDP-5278<br>
+                        <strong>Defer to Q4:</strong> All M6 epics (GEDP-8881, GEDP-8156, GEDP-8155, GEDP-5290, GEDP-5282, etc.)<br>
+                        <strong>Outcome:</strong> Delivers M5 on schedule, M6 moves to Q4 with proper planning time.
+                    </li>
+                    <li>
+                        <strong>Strategy B: Timeline Extension</strong><br>
+                        Push M6 deadline by 4 weeks (August 29 instead of August 1).<br>
+                        With 240 available weeks spread over 13 weeks: team capacity = <strong>~18 engineers</strong>.<br>
+                        M5/M6 remaining work requires: 283.13 ÷ 13 = <strong>~22 engineers</strong>.<br>
+                        <strong>Gap:</strong> Still need 4 more engineers OR descope 52 weeks of work.<br>
+                        <strong>Risk:</strong> Contractual obligations with leagues/clients may not allow this delay.
+                    </li>
+                    <li>
+                        <strong>Strategy C: Phased Release (Recommended)</strong><br>
+                        • <strong>Phase 1 (By 8/1):</strong> Ship M5 MVP (10 critical epics, ~90 weeks)<br>
+                        • <strong>Phase 2 (By 9/15):</strong> Ship remaining M5 features (~110 weeks)<br>
+                        • <strong>Phase 3 (By 10/31):</strong> Ship M6 features (~175 weeks)<br>
+                        <strong>Benefit:</strong> Delivers value incrementally, reduces risk, allows learning between phases.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💡 Original Immediate Actions (Week of June 3)</h2>
+
+                <ul class="recommendation-list">
+                    <li>
+                        <strong>🚨 Sponsorship Features Triage</strong><br>
+                        Conduct risk assessment for GEDP-8217, GEDP-8370, GEDP-6779. Determine if features can be descoped or moved to M6. Align with stakeholders on July 31 sponsorship readiness.
+                    </li>
+                    <li>
+                        <strong>🚨 Story Definition Sprint for M6</strong><br>
+                        Prioritize grooming sessions for PAS-18, GEDP-8183. Target: Define stories for top 5 M6 epics by June 10. Block calendar time with PMs (Ashley Trone, Messay Gebretsadik).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">📅 Short-Term Actions (June)</h2>
+
+                <ul class="recommendation-list">
+                    <li>
+                        <strong>Engineering Capacity Planning</strong><br>
+                        Calculate available engineering weeks for Q3. Roll up story points across M5 + M6. Identify capacity gaps and make staffing requests.
+                    </li>
+                    <li>
+                        <strong>M5 Launch Preparation</strong><br>
+                        GEDP-7833 at 77% - ensure remaining 16 stories prioritized. Begin launch runbook drafting (coordinate with Charles Demetriades). Schedule launch readiness review for mid-July.
+                    </li>
+                    <li>
+                        <strong>M6 Grooming Acceleration</strong><br>
+                        Complete grooming for all "Ready for Grooming" epics. Sequence epics based on M5 dependencies. Define MVP scope for sports calendar, club site, deep linking.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎯 Medium-Term Actions (July-August)</h2>
+
+                <ul class="recommendation-list">
+                    <li>
+                        <strong>Backend Team Load Balancing</strong><br>
+                        PAS team supporting both milestones - assess burnout risk. Consider adding backend resources or descoping. Monitor PAS-37 (45% complete) and PAS-29 (44% complete).
+                    </li>
+                    <li>
+                        <strong>Sponsorship Contingency Planning</strong><br>
+                        If M5 sponsorship features slip, define M5.1 release. Protect core unlock experience for July 31. Communicate risks to business stakeholders early.
+                    </li>
+                    <li>
+                        <strong>M6 Delivery Sequencing</strong><br>
+                        Prioritize sports calendar and league branding (in dev). Sequence upgrades Phase 1 → Phase 2. Plan ticket perks beta launch post-M6 backend completion.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>Dashboard generated by <a href="https://claude.com/claude-code" class="footer-link" target="_blank">Claude Code</a> via <a href="https://jira.livenation.com/browse/TMG-609" class="footer-link" target="_blank">Jira MCP</a></p>
+            <p style="margin-top: 0.5rem;">Data sources: <a href="file:///Users/kate.kasperski/TMG-609-dashboard.html" class="footer-link">TMG-609 Dashboard</a> | <a href="file:///Users/kate.kasperski/TMG-610-dashboard.html" class="footer-link">TMG-610 Dashboard</a></p>
+            <p style="margin-top: 0.5rem;">Last updated: June 11, 2026 | Owner: Kate Kasperski</p>
+            <p style="margin-top: 0.5rem;"><strong>Updates:</strong> Added 5 missing epics (+44w: GEDP-7881, GEDP-9000, PAS-624, GEDP-7536, PAS-7) | Removed GEDP-7021 | Capacity gap: -154.8w (74% over) | Must descope ~155 weeks or add 20 engineers | Ticket Perks (34w) now included in capacity calculation</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // REVERT INSTRUCTIONS:
+        // To revert to using total weeks for ALL epics (not remaining weeks):
+        // 1. Set USE_REMAINING_WEEKS_FOR_80_PERCENT to false
+        // 2. Refresh the page
+        // ============================================================
+        const USE_REMAINING_WEEKS_FOR_80_PERCENT = true;
+
+        // Epic data with engineering weeks and story completion
+        // Format: { key, totalWeeks, storiesComplete, storiesTotal }
+        const activeEpics = [
+            // High completion epics (≥80% story completion)
+            { key: 'GEDP-4957', totalWeeks: 5.0, storiesComplete: 8, storiesTotal: 9 },   // 89%
+            { key: 'PAS-32', totalWeeks: 6.0, storiesComplete: 8, storiesTotal: 9 },      // 89% - Updated June 10
+            { key: 'PAS-34', totalWeeks: 19.0, storiesComplete: 14, storiesTotal: 16 },    // 88% - Updated June 10 (was 7.0)
+            { key: 'GEDP-8738', totalWeeks: 13.33, storiesComplete: 27, storiesTotal: 27 }, // 100% DONE - Updated June 10
+            { key: 'GEDP-5288', totalWeeks: 4.0, storiesComplete: 10, storiesTotal: 12 }, // 83% - Updated June 10 (was 8.0)
+
+            // Medium-high completion epics (70-79%)
+            { key: 'GEDP-7833', totalWeeks: 25.0, storiesComplete: 53, storiesTotal: 69 }, // 77% - Updated June 10 (was 32.0)
+            { key: 'PAS-25', totalWeeks: 11.0, storiesComplete: 24, storiesTotal: 24 },   // 100% DONE - Updated June 10
+
+            // Medium completion epics (40-69%)
+            { key: 'GEDP-6583', totalWeeks: 4.0, storiesComplete: 7, storiesTotal: 10 },  // 70% - Updated June 10 (was 3.0)
+            { key: 'PAS-4', totalWeeks: 16.0, storiesComplete: 18, storiesTotal: 26 },    // 69% - Updated June 10 (was 11.0)
+            { key: 'GEDP-5278', totalWeeks: 4.8, storiesComplete: 1, storiesTotal: 2 },   // 50% - Updated June 10 (was 6.0)
+            { key: 'GEDP-7541', totalWeeks: 12.0, storiesComplete: 6, storiesTotal: 13 }, // 46%
+            { key: 'PAS-37', totalWeeks: 13.0, storiesComplete: 14, storiesTotal: 31 },   // 45%
+            { key: 'PAS-29', totalWeeks: 4.0, storiesComplete: 7, storiesTotal: 16 },    // 44% - Updated June 10 (was 10.0)
+            { key: 'PAS-24', totalWeeks: 22.0, storiesComplete: 9, storiesTotal: 22 },    // 41%
+
+            // Low completion epics (<40%)
+            { key: 'GEDP-5003', totalWeeks: 3.0, storiesComplete: 2, storiesTotal: 6 },   // 33%
+            { key: 'GEDP-7922', totalWeeks: 8.0, storiesComplete: 5, storiesTotal: 16 },  // 31%
+            { key: 'GEDP-5276', totalWeeks: 0.0, storiesComplete: 12, storiesTotal: 12 },  // 100% Ready for Release - Updated June 10 (work in GEDP-8738)
+            { key: 'GEDP-6779', totalWeeks: 9.0, storiesComplete: 0, storiesTotal: 10 },  // 0%
+            { key: 'GEDP-8217', totalWeeks: 15.0, storiesComplete: 0, storiesTotal: 18 }, // 0%
+
+            // M6 epics (newly added June 5, 2026)
+            { key: 'GEDP-8155', totalWeeks: 6.0, storiesComplete: 0, storiesTotal: 0 },   // Sports Calendar - Ready for Dev
+            { key: 'GEDP-7021', totalWeeks: 20.0, storiesComplete: 0, storiesTotal: 0 },  // Direct Link Pre-selection - Backlog
+
+            // Newly estimated June 9, 2026
+            { key: 'GEDP-5305', totalWeeks: 10.0, storiesComplete: 0, storiesTotal: 0 },  // Club Site - In Refinement
+            { key: 'GEDP-8183', totalWeeks: 6.0, storiesComplete: 0, storiesTotal: 0 },   // M6 Event Launch - Ready for Refinement
+            { key: 'GEDP-8370', totalWeeks: 8.0, storiesComplete: 3, storiesTotal: 14 },  // Sponsorship M5 Misc - In Progress (21%)
+            { key: 'GEDP-5297', totalWeeks: 6.0, storiesComplete: 2, storiesTotal: 4 },   // Legacy Platinum - In Progress (50%)
+
+            // Added June 11, 2026 - Missing M6 epics
+            { key: 'GEDP-7881', totalWeeks: 4.0, storiesComplete: 0, storiesTotal: 0 },   // Ticket Packages Phase 2 - Ready for Refinement
+            { key: 'GEDP-9000', totalWeeks: 2.0, storiesComplete: 0, storiesTotal: 0 },   // Deep Linking to Account-Linked Offers - Ready for Refinement
+            { key: 'PAS-624', totalWeeks: 4.0, storiesComplete: 0, storiesTotal: 0 },     // RAS Platform Resiliency Phase 2 - Backlog
+
+            // Ticket Perks (TMG-2895) - included in M5/M6 capacity
+            { key: 'GEDP-7536', totalWeeks: 12.0, storiesComplete: 0, storiesTotal: 0 },  // Ticket Perks - Milestone Beta - Ready for Grooming
+            { key: 'PAS-7', totalWeeks: 22.0, storiesComplete: 0, storiesTotal: 0 },      // Backend Ticket Perks - Milestone Beta - In Dev
+        ];
+
+        const AVAILABLE_WEEKS = 210;
+        const DONE_WEEKS = 70.13;
+        const EXTERNAL_WEEKS = 12.0;
+        const TICKET_PERKS_WEEKS = 34.0;
+
+        function calculateRemainingWeeks() {
+            let totalRemainingWeeks = 0;
+            const HIGH_COMPLETION_THRESHOLD = 0.80; // 80% story completion
+
+            activeEpics.forEach(epic => {
+                const completionRate = epic.storiesTotal > 0
+                    ? epic.storiesComplete / epic.storiesTotal
+                    : 0;
+
+                let weeksToAdd = epic.totalWeeks;
+
+                // For epics ≥80% complete, use remaining weeks instead of total
+                if (USE_REMAINING_WEEKS_FOR_80_PERCENT && completionRate >= HIGH_COMPLETION_THRESHOLD) {
+                    const remainingStories = epic.storiesTotal - epic.storiesComplete;
+                    const remainingWeeks = epic.totalWeeks * (remainingStories / epic.storiesTotal);
+                    weeksToAdd = remainingWeeks;
+                    console.log(`${epic.key}: ${Math.round(completionRate * 100)}% complete → using ${remainingWeeks.toFixed(2)} remaining weeks (not ${epic.totalWeeks} total)`);
+                }
+
+                totalRemainingWeeks += weeksToAdd;
+            });
+
+            return totalRemainingWeeks;
+        }
+
+        function updateCapacityDisplay() {
+            const remainingWeeks = calculateRemainingWeeks();
+            const totalWeeks = DONE_WEEKS + remainingWeeks + EXTERNAL_WEEKS + TICKET_PERKS_WEEKS;
+            const capacityGap = remainingWeeks - AVAILABLE_WEEKS;
+            const capacityGapPercent = Math.abs(Math.round((capacityGap / AVAILABLE_WEEKS) * 100));
+
+            // Update all displays
+            document.getElementById('active-weeks-display').textContent = remainingWeeks.toFixed(2);
+            document.getElementById('total-weeks-display').textContent = totalWeeks.toFixed(2);
+            document.getElementById('remaining-work-display').textContent = remainingWeeks.toFixed(2);
+            document.getElementById('capacity-gap-display').textContent = capacityGap.toFixed(2);
+
+            // Update capacity status indicators
+            if (capacityGap > 0) {
+                document.getElementById('capacity-status').textContent = 'OVERCOMMITTED';
+                document.getElementById('capacity-direction').textContent = 'over';
+
+                if (capacityGapPercent < 10) {
+                    document.getElementById('capacity-severity').textContent = 'minor';
+                } else if (capacityGapPercent < 25) {
+                    document.getElementById('capacity-severity').textContent = 'moderate';
+                } else {
+                    document.getElementById('capacity-severity').textContent = 'significant';
+                }
+            } else {
+                document.getElementById('capacity-status').textContent = 'UNDER CAPACITY';
+                document.getElementById('capacity-direction').textContent = 'under';
+                document.getElementById('capacity-severity').textContent = 'buffer available';
+            }
+
+            document.getElementById('capacity-percent').textContent = capacityGapPercent;
+
+            console.log('=== Capacity Calculation Summary ===');
+            console.log(`Use remaining weeks for 80%+ epics: ${USE_REMAINING_WEEKS_FOR_80_PERCENT}`);
+            console.log(`Active M5/M6 remaining work: ${remainingWeeks.toFixed(2)} weeks`);
+            console.log(`Available capacity: ${AVAILABLE_WEEKS} weeks`);
+            console.log(`Capacity gap: ${capacityGap.toFixed(2)} weeks (${capacityGapPercent}% ${capacityGap > 0 ? 'over' : 'under'})`);
+        }
+
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Run calculation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCapacityDisplay();
+        });
+    </script>
+</body>
+</html>
